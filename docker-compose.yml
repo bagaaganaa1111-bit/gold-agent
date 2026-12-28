@@ -1,0 +1,21 @@
+# FWM, expo-relay-ээс тусдаа: /opt/gold-agent
+name: gold-agent
+services:
+  agent:
+    build: .
+    image: gold-agent
+    init: true
+    restart: unless-stopped
+    volumes:
+      - ./data:/data
+      - ./manual.json:/app/manual.json:ro
+    mem_limit: 256m        # хэтэрвэл зөвхөн энэ контейнер унтарч, дахин асна
+    memswap_limit: 512m
+    cpus: 0.5
+    cpu_shares: 256        # FWM-д CPU-г түрүүлж өгнө
+    pids_limit: 64
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "3" }
