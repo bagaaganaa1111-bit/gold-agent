@@ -149,6 +149,11 @@ class T(unittest.TestCase):
             with s.assertRaises(SystemExit): main.telegram_loop()
         s.assertEqual(len(s.sent), 1)
 
+    def test_fred_default_agent(s):
+        with mock.patch.object(net.requests, "request") as r:
+            net.fetch("https://api.stlouisfed.org/x"); s.assertNotIn("User-Agent", r.call_args.kwargs["headers"])
+            net.fetch("https://www.ecb.europa.eu/x"); s.assertIn("User-Agent", r.call_args.kwargs["headers"])
+
     def test_redact(s):
         with mock.patch.object(C, "SECRETS", {"SECRET"}): s.assertNotIn("SECRET", net.redact("u?api_key=SECRET"))
 

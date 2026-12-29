@@ -17,7 +17,9 @@ def redact(text):
 
 def fetch(url, params=None, method="GET", tries=3, **kw):
     err = None
-    headers = {"User-Agent": "gold-agent/1.0", **kw.pop("headers", {})}
+    headers = kw.pop("headers", {})
+    if "stlouisfed.org" not in url:            # FRED өөр нэртэй клиентэд серверээс хариу өгдөггүй: requests-ийн анхны нэрээр хандана
+        headers = {"User-Agent": "gold-agent/1.0", **headers}
     for i in range(tries):
         try:
             r = requests.request(method, url, params=params, timeout=(8, 25), headers=headers, **kw)
